@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <title>CodeJudge — Practice Coding Like a Pro</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-video-wrap">
+    <canvas id="heroCanvas" class="hero-bg-canvas"></canvas>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">⚡ Online Judge Platform</div>
+    <h1 class="hero-title">
+      Practice Coding<br><span class="highlight">Like a Pro</span>
+    </h1>
+    <p class="hero-subtitle">
+      Solve algorithmic challenges, get instant feedback, track your progress, and prepare for technical interviews — all in one dark-mode environment built for serious developers.
+    </p>
+    <div class="hero-cta">
+      <a href="problems.html" class="btn btn-orange btn-lg">🚀 Start Solving</a>
+      <a href="topics.html"   class="btn btn-outline btn-lg">Explore Topics</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-num" id="statProblems">…</span>
+        <span class="stat-label">Problems</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-num" id="statTopics">…</span>
+        <span class="stat-label">Topics</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Languages</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-num">Real-time</span>
+        <span class="stat-label">Judging</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED PROBLEMS -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Featured Problems</div>
+      <h2 class="section-title">Start with these</h2>
+    </div>
+    <div class="problems-grid" id="featuredProblems"></div>
+    <div class="problems-cta reveal">
+      <a href="problems.html" class="btn btn-outline-accent">View all problems →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="section" style="background:var(--bg-surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);" id="topics-home">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label">Topics</div>
+      <h2 class="section-title">Browse by topic</h2>
+    </div>
+    <div class="topics-grid-home" id="topicsHomeGrid"></div>
+    <div class="problems-cta" style="margin-top:32px;">
+      <a href="topics.html" class="btn btn-outline-accent reveal">See all topics →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Three steps to better code</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3>Pick a Problem</h3>
+        <p>Browse hundreds of problems organized by topic and difficulty. Filter to find exactly the challenge you need.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <h3>Write Your Solution</h3>
+        <p>Use our Monaco-powered code editor with syntax highlighting. Choose from C++, Python, JavaScript, or Java.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <h3>Get Instant Verdict</h3>
+        <p>Submit your code and get real-time feedback via Judge0. Track your submissions and improve over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="container">
+  <div class="cta-banner reveal">
+    <h2>Ready to level up your coding?</h2>
+    <p>Join CodeJudge and start solving problems today — completely free.</p>
+    <div class="cta-buttons">
+      <a href="signup.html" class="btn btn-orange btn-lg">Create Free Account</a>
+      <a href="problems.html" class="btn btn-outline btn-lg">Browse Problems</a>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/home.js"></script>
+<script>
+  // Update stat counters after page load
+  window.addEventListener('load', async () => {
+    try {
+      const [problems, topics] = await Promise.all([
+        fetch('http://localhost:5245/api/problems').then(r=>r.ok?r.json():[]),
+        fetch('http://localhost:5245/api/topics').then(r=>r.ok?r.json():[])
+      ]);
+      document.getElementById('statProblems').textContent = problems.length || '—';
+      document.getElementById('statTopics').textContent   = topics.length  || '—';
+    } catch {}
+  });
+</script>
+</body>
+</html>

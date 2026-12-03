@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <title>Problem — CodeJudge</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/problem-details.css">
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="problem-topbar">
+  <h1 id="problemTitle">Loading problem…</h1>
+  <div class="topbar-nav">
+    <button onclick="history.back()">← Back</button>
+  </div>
+</div>
+
+<!-- Split layout -->
+<div class="split-container">
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="panel-left">
+    <div class="panel-tabs">
+      <button class="panel-tab active" data-target="descPane">Description</button>
+      <button class="panel-tab"        data-target="historyPane">Submissions</button>
+    </div>
+
+    <!-- Description -->
+    <div class="panel-content active" id="descPane">
+      <div class="problem-desc">
+        <!-- Meta: difficulty + topics -->
+        <div class="problem-meta" id="problemMeta"></div>
+
+        <!-- Statement -->
+        <div id="problemStatement">
+          <div class="skeleton" style="height:16px;width:100%;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:16px;width:88%;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:16px;width:72%;margin-bottom:24px;"></div>
+        </div>
+
+        <!-- Examples -->
+        <div id="problemExamples"></div>
+
+        <!-- Constraints -->
+        <div id="constraintsBlock"></div>
+
+        <!-- Hint -->
+        <div id="hintToggle" class="hint-toggle" onclick="toggleHint()" hidden>
+          <span>💡 Show Hint</span>
+          <span class="icon">▾</span>
+        </div>
+        <div id="hintBody" class="hint-body">
+          <div class="hint-body-inner" id="hintInner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submission history -->
+    <div class="panel-content" id="historyPane">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Language</th>
+            <th>Passed</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No submissions yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── RESIZER ── -->
+  <div class="resizer" id="resizer"></div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="panel-right">
+
+    <!-- Editor toolbar -->
+    <div class="editor-toolbar">
+      <select id="langSelect" class="lang-select">
+        <!-- Populated by JS -->
+      </select>
+      <div class="editor-actions">
+        <button class="btn-run" id="runBtn" onclick="runCode()">▷ Run</button>
+        <button class="btn-submit" id="submitBtn" onclick="submitCode()">✓ Submit</button>
+      </div>
+    </div>
+
+    <!-- Monaco Editor -->
+    <div id="editorContainer"></div>
+
+    <!-- Bottom panel -->
+    <div class="bottom-panel">
+      <div class="bottom-tabs">
+        <button class="bottom-tab active" data-target="testcasePane">Testcases</button>
+        <button class="bottom-tab"        data-target="outputPane">Output</button>
+        <button class="bottom-tab"        data-target="consolePane">Console</button>
+      </div>
+      <div class="bottom-content">
+
+        <!-- Testcases -->
+        <div class="bottom-pane active" id="testcasePane">
+          <div class="tc-selector" id="tcSelector">
+            <span style="color:var(--text-muted);font-size:0.8rem;">Loading…</span>
+          </div>
+          <div class="tc-input-label">Input</div>
+          <textarea class="tc-input" id="tcInput" placeholder="Custom input…" spellcheck="false"></textarea>
+        </div>
+
+        <!-- Output -->
+        <div class="bottom-pane" id="outputPane">
+          <div class="output-area output-empty">Run your code to see output here</div>
+        </div>
+
+        <!-- Console -->
+        <div class="bottom-pane" id="consolePane">
+          <div class="output-area output-empty" id="consoleOutput">Console output will appear here</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /panel-right -->
+</div><!-- /split-container -->
+
+<script type="module" src="js/problem-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <title>Sign Up — CodeJudge</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- LEFT: Branding -->
+  <div class="auth-left">
+    <div class="auth-brand-logo">
+      <div class="logo-icon">⚡</div>
+      <span>Code<span>Judge</span></span>
+    </div>
+    <div class="auth-tagline">
+      Start your journey<br><em>today. It's free.</em>
+    </div>
+    <p class="auth-sub">Create an account and get instant access to hundreds of coding problems across multiple topics.</p>
+    <div class="auth-stats">
+      <div class="auth-stat"><span class="num">Free</span><span class="lbl">Forever</span></div>
+      <div class="auth-stat"><span class="num">4</span><span class="lbl">Languages</span></div>
+      <div class="auth-stat"><span class="num">∞</span><span class="lbl">Practice</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Register form -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <h2>Create account</h2>
+      <p class="auth-desc">Join CodeJudge and start solving problems</p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <input type="text" id="username" placeholder="coolcoder42" autocomplete="username">
+          </div>
+          <div class="field-error" id="usernameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field-error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder="Min 8 characters" autocomplete="new-password">
+            <button type="button" class="toggle-pw" id="togglePassword">👁</button>
+          </div>
+          <div class="strength-wrap">
+            <div class="strength-bar-bg"><div id="strengthBar"></div></div>
+            <span id="strengthText"></span>
+          </div>
+          <div class="field-error" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="confirmPassword" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+          <div class="field-error" id="confirmError"></div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="registerBtn">Create Account</button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initRegisterPage } from './js/auth.js';
+  initRegisterPage();
+</script>
+</body>
+</html>

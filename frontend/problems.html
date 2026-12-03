@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <title>Problems — CodeJudge</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/problems.css">
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="container problems-page">
+    <div class="problems-page-header">
+      <h1>Problems</h1>
+      <p>Solve algorithmic challenges across all difficulty levels</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search problems…">
+      </div>
+
+      <select id="diffFilter" class="filter-select">
+        <option value="">All Difficulty</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+      <select id="topicFilter" class="filter-select">
+        <option value="">All Topics</option>
+      </select>
+
+      <span class="filter-results" id="resultsCount">Loading…</span>
+    </div>
+
+    <!-- Table -->
+    <div class="problems-table-wrap">
+      <table class="problems-table">
+        <thead>
+          <tr>
+            <th style="width:48px;">Status</th>
+            <th data-sort="title">Title <span class="sort-arrow">↕</span></th>
+            <th data-sort="difficulty" style="width:110px;">Difficulty <span class="sort-arrow">↕</span></th>
+            <th style="width:120px;">Topic</th>
+            <th style="width:100px;">Solution</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<script type="module" src="js/problems.js"></script>
+</body>
+</html>

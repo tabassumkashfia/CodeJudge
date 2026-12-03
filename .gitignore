@@ -1,0 +1,22 @@
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.*
+appsettings.Development.json
+Myapi/appsettings.json
+
+# macOS
+.DS_Store
+

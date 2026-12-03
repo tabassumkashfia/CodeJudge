@@ -1,0 +1,131 @@
+/* =========================================================
+   TOPICS.CSS
+   ========================================================= */
+
+.topics-page { padding: 40px 0 80px; }
+
+.topics-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; flex-wrap: wrap;
+  gap: 24px; margin-bottom: 40px;
+}
+.topics-header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; }
+.topics-header p  { color: var(--text-secondary); margin-top: 4px; }
+
+/* Progress summary */
+.progress-summary {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  display: flex; align-items: center; gap: 24px;
+  min-width: 240px;
+}
+.progress-summary .big-num {
+  font-size: 2rem; font-weight: 800;
+  font-family: var(--font-mono); color: var(--accent);
+  line-height: 1;
+}
+.progress-summary .label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.progress-ring-wrap { flex-shrink: 0; }
+
+svg.ring { transform: rotate(-90deg); }
+.ring-bg   { fill: none; stroke: var(--bg-hover); }
+.ring-fill { fill: none; stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+
+/* ── Topic card list ── */
+.topics-list { display: flex; flex-direction: column; gap: 12px; }
+
+.topic-row {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.topic-row:hover { border-color: rgba(249,115,22,0.2); }
+
+.topic-row-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 20px 24px;
+  cursor: pointer;
+  gap: 16px;
+  user-select: none;
+}
+
+.topic-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.topic-name { font-size: 1rem; font-weight: 600; }
+
+.topic-progress-bar-wrap {
+  flex: 1; max-width: 240px; min-width: 100px;
+  height: 6px; background: var(--bg-hover); border-radius: 3px; overflow: hidden;
+}
+.topic-progress-bar-fill {
+  height: 100%; background: var(--accent); border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+.topic-counts { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.topic-counts span { color: var(--text-primary); font-weight: 600; }
+
+.topic-toggle {
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 0.75rem;
+  transition: all var(--transition); flex-shrink: 0;
+}
+.topic-row.open .topic-toggle { background: var(--accent-dim); color: var(--accent); transform: rotate(180deg); }
+
+/* Problems inside topic */
+.topic-problems {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.topic-problems.open { max-height: 2000px; }
+
+.topic-problems-inner {
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+}
+
+.problem-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 100px 80px;
+  align-items: center;
+  padding: 11px 24px;
+  cursor: pointer;
+  transition: background var(--transition);
+  gap: 12px;
+}
+.problem-row:hover { background: var(--bg-hover); }
+
+.problem-row .status-icon { text-align: center; font-size: 0.9rem; }
+.problem-row .title-link  { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
+.problem-row .title-link:hover { color: var(--accent); }
+.problem-row .difficulty  { text-align: right; }
+.problem-row .actions     { text-align: right; }
+
+.problem-row .action-btn {
+  display: inline-flex; align-items: center;
+  font-size: 0.75rem; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 4px 10px; transition: all var(--transition);
+}
+.problem-row .action-btn:hover { color: var(--accent); border-color: var(--border-accent); background: var(--accent-dim); }
+
+/* Empty state */
+.topic-empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+
+@media (max-width: 768px) {
+  .problem-row { grid-template-columns: 30px 1fr 80px; }
+  .problem-row .actions { display: none; }
+  .progress-summary { min-width: unset; }
+  .topics-header { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .problem-row { grid-template-columns: 24px 1fr 70px; padding: 10px 16px; }
+  .topic-progress-bar-wrap { display: none; }
+}

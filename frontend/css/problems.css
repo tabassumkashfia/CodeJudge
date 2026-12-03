@@ -1,0 +1,164 @@
+/* =========================================================
+   PROBLEMS.CSS
+   ========================================================= */
+
+.problems-page { padding: 40px 0 80px; }
+.problems-page-header { margin-bottom: 32px; }
+.problems-page-header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.problems-page-header p  { color: var(--text-secondary); }
+
+/* ── Filters bar ── */
+.filters-bar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+
+.search-wrap {
+  position: relative; flex: 1; min-width: 200px; max-width: 360px;
+}
+.search-wrap .search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); pointer-events: none; font-size: 0.9rem;
+}
+.search-input {
+  width: 100%; padding: 9px 14px 9px 36px;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); font-size: 0.875rem; color: var(--text-primary);
+  outline: none; transition: all var(--transition);
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.search-input::placeholder { color: var(--text-muted); }
+
+.filter-select {
+  padding: 9px 14px; background: var(--bg-surface);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  font-size: 0.875rem; color: var(--text-primary); outline: none;
+  cursor: pointer; transition: border-color var(--transition);
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235c5c72' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  padding-right: 30px;
+}
+.filter-select:focus { border-color: var(--accent); }
+.filter-select option { background: var(--bg-elevated); color: var(--text-primary); }
+
+.filter-results {
+  margin-left: auto; font-size: 0.8rem; color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Table ── */
+.problems-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.problems-table {
+  width: 100%; border-collapse: collapse;
+}
+
+.problems-table th {
+  padding: 13px 20px; text-align: left;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select: none;
+  white-space: nowrap;
+}
+.problems-table th:hover { color: var(--text-secondary); }
+.problems-table th .sort-arrow { margin-left: 4px; opacity: 0.5; }
+.problems-table th.sorted { color: var(--accent); }
+.problems-table th.sorted .sort-arrow { opacity: 1; }
+
+.problems-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+.problems-table tr:last-child td { border-bottom: none; }
+
+.problems-table tbody tr {
+  transition: background var(--transition);
+  cursor: pointer;
+}
+.problems-table tbody tr:hover { background: var(--bg-hover); }
+
+/* Status column */
+td.status-col { width: 48px; text-align: center; }
+.solved-icon   { color: var(--green); font-size: 1rem; }
+.unsolved-icon { color: var(--text-muted); font-size: 0.8rem; }
+
+/* Title column */
+.problem-title-cell { font-weight: 500; color: var(--text-primary); }
+.problem-title-cell:hover { color: var(--accent); }
+
+/* Topic tags */
+.topic-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 0.72rem; background: var(--bg-hover); color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Video button */
+.video-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--radius-sm);
+  background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.2);
+  font-size: 0.75rem; font-weight: 600; transition: all var(--transition);
+}
+.video-btn:hover { background: rgba(239,68,68,0.25); }
+
+/* ── Video modal ── */
+.video-modal-box {
+  background: #000; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); width: 100%; max-width: 760px;
+  padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);
+}
+.video-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+}
+.video-modal-header h3 { font-size: 0.95rem; font-weight: 600; }
+.video-iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+
+/* ── Pagination ── */
+.pagination {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 24px 0;
+}
+.page-btn {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--bg-surface); border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 0.875rem; font-weight: 500;
+  cursor: pointer; transition: all var(--transition); font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-btn:hover  { border-color: var(--border-accent); color: var(--accent); }
+.page-btn.active { background: var(--accent-dim); border-color: var(--border-accent); color: var(--accent); font-weight: 700; }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Empty ── */
+.empty-table {
+  text-align: center; padding: 64px 24px;
+  color: var(--text-muted);
+}
+.empty-table .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-table h3 { color: var(--text-secondary); margin-bottom: 6px; }
+
+@media (max-width: 768px) {
+  .problems-table th:nth-child(4),
+  .problems-table td:nth-child(4) { display: none; }
+  .problems-table th:nth-child(5),
+  .problems-table td:nth-child(5) { display: none; }
+  .filter-results { display: none; }
+}
+@media (max-width: 480px) {
+  .problems-table th:nth-child(3),
+  .problems-table td:nth-child(3) { display: none; }
+  .filters-bar { gap: 8px; }
+  .filter-select { font-size: 0.8rem; padding: 8px 10px; }
+}
